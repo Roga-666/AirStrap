@@ -41,7 +41,7 @@ jobs:
       - name: Analyze
         run: flutter analyze
       - name: Fitbit Air reader tests
-        run: flutter test --concurrency=1 test/air_health_reader_test.dart
+        run: flutter test --concurrency=1 test/air_health_reader_test.dart test/fitbit_air_screen_test.dart test/ui2_tokens_test.dart
       - name: Build ARM64 test APK without production credentials
         run: |
           flutter build apk --debug --target-platform android-arm64 --build-name=0.1.0 --build-number=1 --dart-define=ENABLE_SIDELOAD_OTA=false --dart-define=ENABLE_HEALTH_DATA_CONTRIBUTION=false

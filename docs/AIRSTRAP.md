@@ -2,7 +2,7 @@
 
 ## Phase 1 — read-only preview
 
-If onboarding asks to pair a native wearable, choose Skip for now (do not reset or unpair the Air). From Profile → Connected apps → Wearables → Fitbit Air (experimental), on Android:
+If onboarding asks to pair a native wearable, choose Skip for now (do not reset or unpair the Air). From Profile → Settings → App → Connected apps → Wearables → Fitbit Air (experimental), on Android:
 - Detect the Air already paired to Google Health, read available device info.
 - Read battery level on demand using the published fitbit_air 0.4.0 transport.
 - Read one live HR sample via the standard BLE Heart Rate Service (enable Share heart rate in Google Health first).
