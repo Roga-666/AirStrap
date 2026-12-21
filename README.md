@@ -11,7 +11,7 @@ Independent, Android-first wearable health app based on [OpenStrap Edge](https:/
 - Phase 3: research direct, authenticated history synchronization using supported interfaces and public protocol research. No device resets, firmware changes or destructive history ACKs.
 - Phase 4: Android-specific rebranding, new package identifier, signed test builds, and optional Droid-ify distribution.
 
-See [Air development notes](docs/AIRSTRAP.md) for scope, setup and limitations, and [the development branch](https://github.com/Roga-666/AirStrap/tree/fitbit-air-dev) for work in progress.
+See [Air development notes](https://github.com/Roga-666/AirStrap/blob/fitbit-air-dev/docs/AIRSTRAP.md) for scope, setup and limitations, and [the development branch](https://github.com/Roga-666/AirStrap/tree/fitbit-air-dev) for work in progress.
 
 ## Attribution and license
 
