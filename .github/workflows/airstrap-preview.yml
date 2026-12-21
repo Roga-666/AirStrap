@@ -1,0 +1,64 @@
+name: AirStrap Android preview
+
+on:
+  push:
+    branches: [airstrap-android-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: airstrap-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - name: Verify upstream dependency pins
+        run: bash .github/scripts/check_sibling_pins.sh
+      - name: Resolve dependencies and preserve lockfile
+        run: flutter pub get
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-pubspec-lock
+          path: pubspec.lock
+          retention-days: 14
+      - name: Analyze
+        run: flutter analyze
+      - name: Fitbit Air reader tests
+        run: flutter test --concurrency=1 test/air_health_reader_test.dart
+      - name: Build ARM64 test APK without production credentials
+        run: |
+          flutter build apk --debug --target-platform android-arm64 --build-name=0.1.0 --build-number=1 --dart-define=ENABLE_SIDELOAD_OTA=false --dart-define=ENABLE_HEALTH_DATA_CONTRIBUTION=false
+      - name: Verify package identity and prepare artifact
+        run: |
+          set -euo pipefail
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          apk=build/app/outputs/flutter-apk/app-debug.apk
+          "$aapt2" dump badging "$apk" > badging.txt
+          grep -F "package: name='io.github.roga666.airstrap' versionCode='1' versionName='0.1.0'" badging.txt
+          grep -F "application-label:'AirStrap'" badging.txt
+          mkdir -p dist
+          cp "$apk" dist/AirStrap-0.1.0-preview-arm64.apk
+          (cd dist && sha256sum AirStrap-0.1.0-preview-arm64.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirStrap-0.1.0-preview-arm64
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error

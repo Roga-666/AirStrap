@@ -229,7 +229,7 @@ class _MoreSettingsState extends State<MoreSettings>
     if (lock.enabled) {
       if (!await lock.disable()) msg = l?.settingsAppLockSaveFailed;
     } else {
-      switch (await lock.enable(l?.appLockReason ?? 'Unlock OpenStrap')) {
+      switch (await lock.enable(l?.appLockReason ?? 'Unlock AirStrap')) {
         case AppLockChange.unsupported:
           msg = l?.settingsAppLockUnavailable ??
               'Set a screen lock on this phone first.';
@@ -918,7 +918,7 @@ Future<void> _confirmReset(BuildContext c, AppState app) async {
     messenger.showSnackBar(SnackBar(
       content: Text(l?.settingsResetChatGptWarning ??
           'App data deleted, but the ChatGPT sign-in may not be fully removed. '
-              'Disconnect OpenStrap in ChatGPT settings to make sure its access is revoked. '
+              'Disconnect AirStrap in ChatGPT settings to make sure its access is revoked. '
               'Deleting everything again only retries removing what is left on this device.'),
     ));
   }
@@ -1588,7 +1588,7 @@ class MoreSettingsView extends StatelessWidget {
                       external: true,
                       onTap: () => launchUrl(
                           Uri.parse(
-                              'https://openstrap.github.io/edge/notice.html'),
+                              'https://github.com/Roga-666/AirStrap/blob/airstrap-android-preview/docs/AIRSTRAP.md'),
                           mode: LaunchMode.externalApplication)),
                 ]),
                 if (devMode && show(SettingsSection.advanced))
@@ -2658,7 +2658,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                           if (android) ...[
                             const SizedBox(height: S.x3),
                             SelectableText(
-                              'wtf.openstrap.openstrap_edge.SYNC_COMPLETE',
+                              'io.github.roga666.airstrap.SYNC_COMPLETE',
                               style: F.cap.copyWith(color: p.ink),
                             ),
                             const SizedBox(height: S.x1),
@@ -2682,7 +2682,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                             android
                                 ? (l?.settingsBuzzFromShortcutAndroidBody ??
                                     'Send '
-                                        'wtf.openstrap.openstrap_edge.BUZZ_STRAP '
+                                        'io.github.roga666.airstrap.BUZZ_STRAP '
                                         'with this token as the “token” string '
                                         'extra. Without it any app on the phone '
                                         'could buzz your band.')

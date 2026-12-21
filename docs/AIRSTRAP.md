@@ -27,3 +27,11 @@ Setup: leave Google Health installed and connected to your Air. Open Google Heal
 - Upstream adapter contract: docs/ADAPTERS.md
 - Fitbit open-source Golden Gate transport: https://github.com/Google-Health-API/golden-gate
 - Direct HR is a standard share-profile path, not full historical synchronization. The current native plugin uses already-paired Google Health; full offline onboarding and historical offload remain open research. Do not brute force or extract credentials. Never send sync acknowledgments until data has actually been decoded and transactionally committed.
+
+## Android preview builds
+
+This Android-only branch is an independent AGPL-3.0 fork of [OpenStrap Edge](https://github.com/OpenStrap/edge), not endorsed by OpenStrap, Fitbit or Google. Source, licensing and upstream history are retained. The Android application ID is `io.github.roga666.airstrap`; it installs separately from OpenStrap. The original internal Dart package and native namespace remain for compatibility, not as product branding. The launcher and splash use an original AirStrap mark. Upstream community/sponsor links refer to the upstream project, and the project link points to AirStrap.
+
+The GitHub Actions preview deliberately uses an ephemeral debug signature, no release secrets, no companion/backend URL, and no Firebase configuration. Firebase reporting is a no-op in this fork branch; OTA and health database contribution remain disabled. Other optional integrations are inherited and should be used only after the user separately chooses to configure them. No release or Droid-ify publication yet. An eventual stable release must have a permanent AirStrap signing key and fully audit remaining branding for every supported platform. The preview has not yet been hardware-validated.
+
+The preview workflow analyzes, runs the focused data-reader tests, builds an ARM64 APK, verifies package ID and version, and uploads the APK with the resolved dependency lockfile as CI artifacts. A new debug signature may require uninstalling an earlier preview (which deletes its app-local data); do not store important data in it.

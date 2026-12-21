@@ -1202,21 +1202,21 @@ class ProfileHomeView extends StatelessWidget {
                       external: true,
                       onTap: () => open3rdPartyLink(kGithubUrl)),
                   SetRow.brand(brandGlyph('assets/icons/reddit.svg'), C.orange,
-                      l?.profileRedditTitle ?? 'Reddit',
+                      'OpenStrap · ${l?.profileRedditTitle ?? 'Reddit'}',
                       sub: l?.profileRedditSub ??
                           'Join r/OpenStrap — post your achievements, '
                               'questions, anything',
                       external: true,
                       onTap: () => open3rdPartyLink(kRedditUrl)),
                   SetRow.brand(brandGlyph('assets/icons/discord.svg'),
-                      C.indigo, l?.profileDiscordTitle ?? 'Discord',
+                      C.indigo, 'OpenStrap · ${l?.profileDiscordTitle ?? 'Discord'}',
                       sub: l?.profileDiscordSub ??
                           'Hang out with other users and the people '
                               'building this',
                       external: true,
                       onTap: () => open3rdPartyLink(kDiscordUrl)),
                   SetRow(LucideIcons.heartHandshake, C.pink,
-                      l?.profileSponsorTitle ?? 'Sponsor',
+                      'OpenStrap · ${l?.profileSponsorTitle ?? 'Sponsor'}',
                       sub: l?.profileSponsorSub ??
                           'This is a free, open-source project — '
                               'sponsoring keeps it going',
@@ -1241,7 +1241,7 @@ class ProfileHomeView extends StatelessWidget {
                       external: true,
                       onTap: () => launchUrl(
                           Uri.parse(
-                              'https://openstrap.github.io/edge/notice.html'),
+                              'https://github.com/Roga-666/AirStrap/blob/airstrap-android-preview/docs/AIRSTRAP.md'),
                           mode: LaunchMode.externalApplication)),
                 ]),
               ],
