@@ -11,8 +11,7 @@ name: refresh star history
 # project whose pitch is that your data stays on your device.
 
 on:
-  schedule:
-    - cron: '17 4 * * 1'   # Mondays, 04:17 UTC — off the hour to dodge the rush
+  # AirStrap: manual-only to avoid inherited scheduled runs.
   workflow_dispatch:
 
 # Unlike the test workflow, this one has to write: it commits the regenerated
