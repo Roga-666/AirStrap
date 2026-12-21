@@ -342,3 +342,8 @@ updated date.
 
 **Contact**
 Questions about this policy: abdulsaheel81@gmail.com.
+
+
+## AirStrap experimental Fitbit Air preview
+
+The Android Fitbit Air screen adds explicit read-only Bluetooth operations (device model/firmware, battery level and an individual live heart-rate sample) and Health Connect reads from records attributed to Google Health. Read permissions are requested when the user taps refresh. Results are held in the screen's memory only; no new network calls, exports, raw traces, persistent data, background tasks or analytics inputs are added by this feature. Google Health's own syncing and privacy behavior are separate from this app.

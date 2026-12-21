@@ -231,6 +231,9 @@ const _notComponents = {
   'ProfileSetupScreen', 'ProfileSetupView',
   // Connected apps: a settings screen that signs in to and reads each service.
   'ConnectedApps',
+  // Fitbit Air is a full-screen route with foreground BLE and Health Connect
+  // permission actions. Pumped without hardware by fitbit_air_screen_test.dart.
+  'FitbitAirScreen',
   // The summary's heat and altitude line: it reads the stored route and, with
   // the weather integration on, asks the network. conditions_test.dart pumps
   // it against a fake repository.
