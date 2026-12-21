@@ -5,8 +5,7 @@ name: soak
 # runs nightly and on demand, and the per-day size report is kept as an
 # artifact either way.
 on:
-  schedule:
-    - cron: '30 2 * * *'
+  # AirStrap: manual-only to avoid inherited scheduled runs.
   workflow_dispatch:
     inputs:
       days:
